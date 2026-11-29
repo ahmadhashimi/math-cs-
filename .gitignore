@@ -41,3 +41,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local textbook index, PDFs and virtual environment
+/.mathcs-local/
