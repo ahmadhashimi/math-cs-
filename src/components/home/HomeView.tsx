@@ -286,6 +286,12 @@ export function HomeView({
         </Link>
       </div>
 
+      <section className="rounded-lg border border-line bg-surface p-5">
+        <Eyebrow>Learning continuity</Eyebrow>
+        <p className="mt-2 text-sm text-ink-muted">Keep a private backup of your progress and resume with an external AI tutor without paying for an embedded API.</p>
+        <Link href="/continuity" className="mt-3 inline-block text-accent font-medium underline">Open learning continuity</Link>
+      </section>
+
       <CourseFooter className="border-t border-line" />
     </div>
   );

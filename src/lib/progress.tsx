@@ -36,7 +36,7 @@ export type Shield = { title: string; message: string };
  */
 const CURTAIN_MS = 2500;
 
-type PersistedState = {
+export type PersistedState = {
   /** Lesson id → completed. */
   done: Record<string, boolean>;
   /** Track id (or `__final`) → passed. */
@@ -215,6 +215,14 @@ function updateProgress(fn: (prev: PersistedState) => PersistedState) {
     // Storage can be unavailable or full. Progress stays in memory for this
     // session rather than breaking the lesson.
   }
+  progressCache = next;
+  emitProgress();
+}
+
+/** Replace only after checkpoint validation and explicit user confirmation.
+ * Unlike normal writes, restore fails closed if durable storage is unavailable. */
+export function restoreProgress(next: PersistedState): void {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   progressCache = next;
   emitProgress();
 }
